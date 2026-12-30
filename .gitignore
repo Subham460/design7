@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.config/
+sample_data/
+*.log
+.DS_Store

@@ -1,0 +1,23 @@
+{
+  "name": "awadh-hospital-pharmacy-record",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public, login-free demonstration record for Awadh Hospital Pharmacy — static site, A4 counter posters, QR assets and order transcript.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-pages.mjs && node scripts/build-assets.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "build:qr": "node scripts/build-qr.mjs",
+    "build:posters": "node scripts/build-assets.mjs",
+    "verify:assets": "python3 scripts/verify-assets.py",
+    "serve": "python3 -m http.server 4173",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "playwright": "^1.49.0",
+    "qrcode": "^1.5.4"
+  }
+}
