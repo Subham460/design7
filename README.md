@@ -199,6 +199,14 @@ The test suite (`playwright.config.js`) serves the directory with `python3 -m ht
 - Overflow: 10 widths × 6 pages, document `scrollWidth ≤ clientWidth + 1`, no un-ignored element outside the viewport.
 - Order print PDF: 2 A4 pages per language, text contains the order and no site chrome.
 
+### Production QA (post-deploy, https://subham460.github.io/design7/)
+
+- All six pages return 200 over HTTPS; `/design7` redirects (301) to `/design7/`; a missing path returns the custom 404 page with the fictional-demo note.
+- Live audit at 1440×900 and 390×844 on all six pages: 0 console errors, 0 failed requests, 0 third-party requests, no horizontal overflow, 0 axe violations, one `h1` per page, all images decoded after scrolling. First-fold identity and demo sticker are fully visible on both language home pages at both viewports.
+- Live interactions at 390px: mobile menu opens, Escape closes it and restores focus; stock empty state appears and clears back to 28 rows; price search for "Kashi" returns 3 rows; the language switch links `/` → `hi/`.
+- Live assets: both PDFs download as `application/pdf`; QR decodes to `https://subham460.github.io/design7/` from the live PNG, the live poster page's rendered QR, and 150-dpi renders of both live PDFs (each 1 page, 595.0 × 841.9 pt).
+- `main` and `gh-pages` point at the same commit; Pages source is `gh-pages` `/ (root)`, status `built`, HTTPS enforced.
+
 ---
 
 ## 8. Deployment (GitHub Pages)
